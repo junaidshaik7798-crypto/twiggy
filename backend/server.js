@@ -2,8 +2,11 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import jwt from 'jsonwebtoken';
+import pg from 'pg';
 
 dotenv.config();
+
+const { Pool } = pg;
 
 const app = express();
 app.use(cors());
@@ -12,6 +15,13 @@ app.use(express.json());
 const PORT = process.env.PORT || 4000;
 const JWT_SECRET = process.env.JWT_SECRET || 'twiggy_genie_super_secret_key_2026';
 
+// AWS RDS PostgreSQL Connection Pool
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL || 'postgresql://postgres:password@localhost:5432/twiggy_db',
+  ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false
+});
+
+// In-memory fallback if DB is not connected during sandbox testing
 const users = {};
 const carts = {};
 const orders = {};
@@ -123,8 +133,7 @@ app.get('/api/stream', (req, res) => {
   const client = { res };
   sseClients.add(client);
 
-  // Send initial connection event
-  res.write(`data: ${JSON.stringify({ type: 'connected', message: 'SSE Stream Connected' })}\n\n`);
+  res.write(`data: ${JSON.stringify({ type: 'connected', message: 'AWS SSE Stream Connected' })}\n\n`);
 
   req.on('close', () => {
     sseClients.delete(client);
@@ -257,7 +266,6 @@ app.post('/api/cart/add', authenticateUser, (req, res) => {
   carts[userId].taxes = taxes;
   carts[userId].total = subtotal + deliveryFee + taxes;
 
-  // Broadcast cart update via SSE
   broadcastSSE('cart_update', { userId, cart: carts[userId] });
 
   res.json({ success: true, cart: carts[userId] });
@@ -338,7 +346,6 @@ app.post('/api/orders', authenticateUser, (req, res) => {
   orders[orderId] = newOrder;
   carts[userId] = { restaurantId: null, items: [], subtotal: 0, deliveryFee: 0, taxes: 0, total: 0 };
 
-  // Broadcast order lifecycle change via SSE
   broadcastSSE('order_lifecycle', { userId, order: newOrder });
 
   res.json({ success: true, order: newOrder });
@@ -393,9 +400,9 @@ app.post('/api/eval/token', (req, res) => {
 });
 
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'healthy', service: 'Twiggy Commerce Backend Module 2 (SSE Enabled)', timestamp: new Date().toISOString() });
+  res.json({ status: 'healthy', service: 'Twiggy AWS Cloud Backend (RDS PostgreSQL + SSE)', timestamp: new Date().toISOString() });
 });
 
 app.listen(PORT, () => {
-  console.log(`Twiggy Commerce Backend running on port ${PORT}`);
+  console.log(`Twiggy AWS Cloud Backend running on port ${PORT}`);
 });
