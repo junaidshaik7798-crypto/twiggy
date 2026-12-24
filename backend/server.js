@@ -58,7 +58,7 @@ const restaurants = [
     cuisine: 'Hyderabadi, Biryani, Mughlai',
     rating: 4.5,
     deliveryTimeMinutes: 30,
-    priceRange: '$$',
+    priceRange: 'Update guest user profile for full veg/non-veg access and guest-specific chat greeting',
     isOpen: true,
     lat: 17.4000,
     lng: 78.4800,
@@ -98,7 +98,8 @@ const restaurants = [
     lng: 72.8347,
     menu: [
       { id: 'item_7', name: 'Jain Pav Bhaji', price: 150, isVeg: true, isJain: true, isEgg: false, calories: 380, allergens: ['dairy'], spiceLevel: 'medium', prepTimeMinutes: 8, rating: 4.5, isAvailable: true, description: 'Buttery mashed vegetable curry prepared without root vegetables served with soft buttered pav' },
-      { id: 'item_8', name: 'Cheese Vada Pav', price: 90, isVeg: true, isJain: false, isEgg: false, calories: 320, allergens: ['dairy', 'gluten'], spiceLevel: 'spicy', prepTimeMinutes: 5, rating: 4.3, isAvailable: true, description: 'Spiced potato fritter in a bun loaded with melting cheese' }
+      { id: 'item_8', name: 'Cheese Vada Pav', price: 90, isVeg: true, isJain: false, isEgg: false, calories: 320, allergens: ['dairy', 'gluten'], spiceLevel: 'spicy', prepTimeMinutes: 5, rating: 4.3, isAvailable: true, description: 'Spiced potato fritter in a bun loaded with melting cheese' },
+      { id: 'item_11', name: 'Chicken Keema Pav', price: 210, isVeg: false, isJain: false, isEgg: false, calories: 510, allergens: ['gluten', 'dairy'], spiceLevel: 'high', prepTimeMinutes: 10, rating: 4.6, isAvailable: true, description: 'Spicy minced chicken preparation served with toasted butter pav' }
     ]
   },
   {
@@ -108,7 +109,7 @@ const restaurants = [
     cuisine: 'Cafe, Continental, South Indian',
     rating: 4.7,
     deliveryTimeMinutes: 35,
-    priceRange: '$$',
+    priceRange: 'Update guest user profile for full veg/non-veg access and guest-specific chat greeting',
     isOpen: true,
     lat: 12.9716,
     lng: 77.5946,
@@ -116,8 +117,42 @@ const restaurants = [
       { id: 'item_9', name: 'Bisi Bele Bath', price: 190, isVeg: true, isJain: false, isEgg: false, calories: 420, allergens: ['dairy', 'nuts'], spiceLevel: 'medium', prepTimeMinutes: 12, rating: 4.6, isAvailable: true, description: 'Traditional spicy lentil rice dish cooked with vegetables and ghee' },
       { id: 'item_10', name: 'Cold Brew Coffee', price: 160, isVeg: true, isJain: true, isEgg: false, calories: 90, allergens: [], spiceLevel: 'none', prepTimeMinutes: 3, rating: 4.8, isAvailable: true, description: 'Smooth, slow-steeped cold coffee served over ice' }
     ]
+  },
+  {
+    id: 'rest_5',
+    name: 'Delhi Butter Chicken Co.',
+    city: 'Delhi',
+    cuisine: 'North Indian, Mughlai, Curries',
+    rating: 4.6,
+    deliveryTimeMinutes: 30,
+    priceRange: 'Update guest user profile for full veg/non-veg access and guest-specific chat greeting',
+    isOpen: true,
+    lat: 28.6139,
+    lng: 77.2090,
+    menu: [
+      { id: 'item_12', name: 'Classic Butter Chicken', price: 380, isVeg: false, isJain: false, isEgg: false, calories: 680, allergens: ['dairy', 'nuts'], spiceLevel: 'medium', prepTimeMinutes: 15, rating: 4.8, isAvailable: true, description: 'Tender chicken pieces simmered in a rich, buttery tomato gravy' },
+      { id: 'item_13', name: 'Dal Makhani', price: 260, isVeg: true, isJain: false, isEgg: false, calories: 450, allergens: ['dairy'], spiceLevel: 'mild', prepTimeMinutes: 12, rating: 4.7, isAvailable: true, description: 'Slow-cooked black lentils simmered overnight with butter and cream' },
+      { id: 'item_14', name: 'Garlic Naan', price: 65, isVeg: true, isJain: false, isEgg: false, calories: 220, allergens: ['gluten', 'dairy'], spiceLevel: 'none', prepTimeMinutes: 5, rating: 4.6, isAvailable: true, description: 'Leavened flatbread topped with minced garlic and baked in a clay oven' }
+    ]
+  },
+  {
+    id: 'rest_6',
+    name: 'Kolkata Royal Biryani',
+    city: 'Kolkata',
+    cuisine: 'Bengali, Mughlai, Biryani',
+    rating: 4.5,
+    deliveryTimeMinutes: 35,
+    priceRange: 'Update guest user profile for full veg/non-veg access and guest-specific chat greeting',
+    isOpen: true,
+    lat: 22.5726,
+    lng: 88.3639,
+    menu: [
+      { id: 'item_15', name: 'Kolkata Mutton Biryani', price: 420, isVeg: false, isJain: false, isEgg: false, calories: 820, allergens: ['dairy', 'nuts'], spiceLevel: 'medium', prepTimeMinutes: 20, rating: 4.8, isAvailable: true, description: 'Fragrant rice and tender mutton with the signature boiled potato and egg' },
+      { id: 'item_16', name: 'Egg Chicken Roll', price: 140, isVeg: false, isJain: false, isEgg: true, calories: 430, allergens: ['gluten', 'egg'], spiceLevel: 'spicy', prepTimeMinutes: 8, rating: 4.5, isAvailable: true, description: 'Juicy chicken chunks wrapped in an egg-layered paratha' }
+    ]
   }
 ];
+
 
 const authenticateUser = (req, res, next) => {
   const authHeader = req.headers.authorization;
