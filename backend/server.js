@@ -33,6 +33,23 @@ users['user_vip'] = {
   }
 };
 
+users['default_user'] = {
+  userId: 'default_user',
+  email: 'guest@twiggy.test',
+  profile: {
+    userId: 'default_user',
+    name: 'Guest User',
+    city: 'All',
+    address: 'India',
+    lat: 17.4483,
+    lng: 78.3915,
+    diet: 'nonveg',
+    allergens: [],
+    budget: 5000,
+    maxDeliveryMinutes: 60
+  }
+};
+
 const restaurants = [
   {
     id: 'rest_1',
@@ -172,6 +189,8 @@ app.get('/api/restaurants', authenticateUser, (req, res) => {
       menu = menu.filter(item => item.isJain === true);
     } else if (targetDiet === 'eggetarian') {
       menu = menu.filter(item => item.isVeg === true || item.isEgg === true || item.allergens.includes('egg'));
+    } else if (targetDiet === 'nonveg' || targetDiet === 'all') {
+      // Guest / nonveg users have access to all veg and non-veg dishes
     }
 
     if (targetBudget) {

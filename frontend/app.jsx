@@ -20,6 +20,15 @@ function App() {
 
   useEffect(() => {
     fetchProfile();
+    if (userId === 'default_user') {
+      setChatMessages([
+        { sender: 'genie', text: 'Hi Guest! I am Twiggy Genie, your conversational AI food assistant. You have full access to all veg and non-veg dishes across all cities. Try asking: "Show me spicy chicken biryani or veg paneer dishes."' }
+      ]);
+    } else {
+      setChatMessages([
+        { sender: 'genie', text: 'Hi Aarav! I am Twiggy Genie, your conversational AI food assistant. Try asking: "Find me spicy vegetarian food under ₹300."' }
+      ]);
+    }
   }, [userId]);
 
   useEffect(() => {
