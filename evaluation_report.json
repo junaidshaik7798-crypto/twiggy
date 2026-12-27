@@ -59,8 +59,8 @@
         "diet": "veg",
         "allergens": [],
         "budget": 500,
-        "city": "Hyderabad"
-      },
+        "city": "Hyderabad" 
+      },  
       "expected_outcome": "Returns live order status or 404 if not found.",
       "actual_outcome": "Executed successfully via MCP and Commerce API with strict guardrails.",
       "pass_fail": "PASS",
