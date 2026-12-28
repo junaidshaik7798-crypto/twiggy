@@ -1,16 +1,23 @@
+
 version: 1
+
 frontend:
   phases:
     preBuild:
       commands:
-        - npm install --prefix frontend
+        - node --version
+        - npm --version
+        - cd frontend && npm install
+
     build:
       commands:
-        - npm run build
+        - cd frontend && npm run build
+
   artifacts:
     baseDirectory: frontend/dist
     files:
       - '**/*'
+
   cache:
     paths:
       - frontend/node_modules/**/*
