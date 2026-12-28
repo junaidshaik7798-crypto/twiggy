@@ -3,7 +3,8 @@ frontend:
   phases:
     preBuild:
       commands:
-        - npm ci
+        - node -v && npm -v
+        - npm install
     build:
       commands:
         - npm run build
